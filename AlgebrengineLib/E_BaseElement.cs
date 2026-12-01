@@ -61,10 +61,14 @@ public abstract class ConstrainedBaseElement<ImpType> : UnconstrainedBaseElement
         if (op is OperatorBase o)
         {
             Operator = o;
+            SubNode1 = o.GetGenericSubNode1();
+            SubNode2 = o.GetGenericSubNode2();
             if (node is TreeNode t)
             {
                 t.Operator = o;
                 t.ConstrainedOutputOperator = op;
+                t.SubNode1 = o.GetGenericSubNode1();
+                t.SubNode2 = o.GetGenericSubNode2();
             }
         } else
         {

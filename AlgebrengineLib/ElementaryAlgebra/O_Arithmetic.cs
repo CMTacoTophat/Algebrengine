@@ -59,3 +59,64 @@ public class O_Power : OperatorBase<AlgebraElementNode, AlgebraElementNode, Alge
 
     protected override PropertyBase<AlgebraElementNode> simplificationProperty {get {return new P_Simplify_Exponentiation();}}
 }
+
+
+
+//These functionally do the same as combinations of the above, it just helps when writing properties to have them
+
+public class O_Subtraction : OperatorBase<AlgebraElementNode, AlgebraElementNode, AlgebraElementNode>
+{
+    public override bool Commutative {get {return false;}}
+    public override Type[] Associatives {get {return [];}}
+    public override string TextRep {get {return " - ";}}
+    public O_Subtraction(IUnconstrainedAlgebraElement sn1, IUnconstrainedAlgebraElement sn2) : base(new AlgebraElementNode(sn1), new AlgebraElementNode(sn2))
+    {
+        
+    }
+
+    public O_Subtraction(AlgebraElementNode sn1, AlgebraElementNode sn2) : base(sn1, sn2)
+	{
+		
+	}
+
+    protected override PropertyBase<AlgebraElementNode> simplificationProperty {get {return new P_Simplify_Subtraction();}}
+}
+
+public class O_Division : OperatorBase<AlgebraElementNode, AlgebraElementNode, AlgebraElementNode>
+{
+    public override bool Commutative {get {return false;}}
+    public override Type[] Associatives {get {return [];}}
+    public override string TextRep {get {return " / ";}}
+    public O_Division(IUnconstrainedAlgebraElement sn1, IUnconstrainedAlgebraElement sn2) : base(new AlgebraElementNode(sn1), new AlgebraElementNode(sn2))
+    {
+        
+    }
+
+    public O_Division(AlgebraElementNode sn1, AlgebraElementNode sn2) : base(sn1, sn2)
+	{
+		
+	}
+
+    protected override PropertyBase<AlgebraElementNode> simplificationProperty {get {return new P_Simplify_Division();}}
+}
+
+public class O_Root : OperatorBase<AlgebraElementNode, AlgebraElementNode, AlgebraElementNode>
+{
+    public override bool Commutative {get {return false;}}
+    public override Type[] Associatives {get {return [];}}
+    public override string TextRep {get {return " rt ";}} //TODO: Get better symbol
+
+    //NOTE: FIRST ARGUMENT IS THE INVERSE POWER
+    //ex. new O_Root(2, 16) corresponds to sqrt(16) = 4
+    public O_Root(IUnconstrainedAlgebraElement sn1, IUnconstrainedAlgebraElement sn2) : base(new AlgebraElementNode(sn1), new AlgebraElementNode(sn2))
+    {
+        
+    }
+
+    public O_Root(AlgebraElementNode sn1, AlgebraElementNode sn2) : base(sn1, sn2)
+	{
+		
+	}
+
+    protected override PropertyBase<AlgebraElementNode> simplificationProperty {get {return new P_Simplify_Root();}}
+}

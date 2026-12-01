@@ -406,7 +406,7 @@ public class TreeNode
 //===========================================================================================
 //===========================================================================================
 
-//TODO: Flesh this out
+//TODO: Flesh these out
 public class Equation : TreeNode
 {
 	public Equation() : base()
@@ -418,5 +418,13 @@ public class Equation : TreeNode
 	{
 		hasDefiniteValue = false;
 		isEndValue = false;
+	}
+}
+
+public class Undefined : TreeNode
+{
+	public Undefined() : base() {
+		hasDefiniteValue = false;
+		isEndValue = true;
 	}
 }

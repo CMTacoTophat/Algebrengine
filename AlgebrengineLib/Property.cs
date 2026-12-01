@@ -7,6 +7,8 @@ namespace AlgebrengineLib;
 //generics for the IBT and OBT, as well as during the Apply/DefaulyApply methods.
 
 //TODO: ADD A GENERIC FOR THE TYPE OF THE PARENT-MOST NODE
+
+//TODO: Add a way to combine multiple properties into a one-step process, both when programming and when running
 public abstract class PropertyBase<T> where T : TreeNode, new()
 {
 	public bool enabled = true;
