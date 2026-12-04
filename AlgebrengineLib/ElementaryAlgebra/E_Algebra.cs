@@ -4,6 +4,10 @@ using ICAE_Generic = IConstrainedAlgebraElement<IUnconstrainedAlgebraElement, IU
 
 public class AlgebraElementNode : ConstrainedBaseElement<ICAE_Generic>
 {
+	public AlgebraElementNode(IConstrainedOutputOperator<IConstrainedOutputBase<IUnconstrainedAlgebraElement>> op) : base(op)
+    {
+        
+    }
 	public AlgebraElementNode(IUnconstrainedAlgebraElement i) : base(i)
 	{
 	}
@@ -15,10 +19,6 @@ public class AlgebraElementNode : ConstrainedBaseElement<ICAE_Generic>
 	{
 		
 	}
-	public AlgebraElementNode(IConstrainedOutputOperator<UnconstrainedBaseElement> op, bool iSE = false) : base(op, iSE)
-    {
-        
-    }
 	public AlgebraElementNode()
 	{
 		

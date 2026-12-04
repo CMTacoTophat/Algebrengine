@@ -29,6 +29,10 @@ an unconstrained interface, which actually specifies the behavior
 using ICLAE_Generic = IConstrainedLinearAlgebraElement<IUnconstrainedLinearAlgebraElement, IUnconstrainedLinearAlgebraElement>;
 public class LinearAlgebraElementNode : ConstrainedBaseElement<ICLAE_Generic>//, IConstrainedLinearAlgebraElement<LinearAlgebraElementNode>
 {
+	public LinearAlgebraElementNode(IConstrainedOutputOperator<IConstrainedOutputBase<IUnconstrainedLinearAlgebraElement>> op) : base(op)
+    {
+        
+    }
 	public LinearAlgebraElementNode(IUnconstrainedLinearAlgebraElement i) : base(i)
 	{
 	}
@@ -40,16 +44,7 @@ public class LinearAlgebraElementNode : ConstrainedBaseElement<ICLAE_Generic>//,
 	{
 		
 	}
-	//TODO: Strictly-type this argument (might break the example class with p_distributive though)
-	//the main issue is how operators borrowed from ElementaryAlgebra are more generic than LinearAlgebra,
-	//and it doesn't seem like there's a way to make them more so in the LinearAlgebra space
-
-	//Idea: operators in ElementaryAlgebra that can be customized for each implementing algebra 
-	//(like "O_Addition<LinearAlgebraElementNode>" or "O_Addition<ICLAE_Generic>")
-	public LinearAlgebraElementNode(IConstrainedOutputOperator<UnconstrainedBaseElement> op, bool iSE = false) : base(op, iSE)
-    {
-        
-    }
+	
 	public LinearAlgebraElementNode()
 	{
 		

@@ -71,7 +71,7 @@ public abstract class OperatorBase
 
 
 				/* "simplifiable" */
-public interface IConstrainedOutputOperator<out PT> where PT : TreeNode
+public interface IConstrainedOutputOperator<out PT>
 {
 	public PT GetSimplified(bool recursive);
 	public PT GetUnsimplified(TreeNode original);

@@ -5,6 +5,10 @@ using ICCEN_Generic = IConstrainedComplexElement<IUnconstrainedComplexElement, I
 
 public class ComplexElementNode : ConstrainedBaseElement<ICCEN_Generic>
 {
+	public ComplexElementNode(IConstrainedOutputOperator<IConstrainedOutputBase<IUnconstrainedComplexElement>> op) : base(op)
+    {
+        
+    }
 	public ComplexElementNode(IUnconstrainedComplexElement i) : base(i)
 	{
 	}
@@ -16,10 +20,7 @@ public class ComplexElementNode : ConstrainedBaseElement<ICCEN_Generic>
 	{
 		
 	}
-	public ComplexElementNode(IConstrainedOutputOperator<UnconstrainedBaseElement> op, bool iSE = false) : base(op, iSE)
-    {
-        
-    }
+	
 	public ComplexElementNode()
 	{
 		

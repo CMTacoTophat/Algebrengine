@@ -4,6 +4,10 @@ using ICTAEN_Generic = IConstrainedTrigonometricAngleElement<IUnconstrainedTrigo
 
 public class TrigonometricAngleElementNode : ConstrainedBaseElement<ICTAEN_Generic>
 {
+	public TrigonometricAngleElementNode(IConstrainedOutputOperator<IConstrainedOutputBase<IUnconstrainedTrigonometricAngleElement>> op) : base(op)
+    {
+        
+    }
 	public TrigonometricAngleElementNode(IUnconstrainedTrigonometricAngleElement i) : base(i)
 	{
 	}
@@ -15,10 +19,7 @@ public class TrigonometricAngleElementNode : ConstrainedBaseElement<ICTAEN_Gener
 	{
 		
 	}
-	public TrigonometricAngleElementNode(IConstrainedOutputOperator<UnconstrainedBaseElement> op, bool iSE = false) : base(op, iSE)
-    {
-        
-    }
+	
 	public TrigonometricAngleElementNode()
 	{
 		

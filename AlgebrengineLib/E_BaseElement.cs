@@ -16,7 +16,7 @@ public abstract class UnconstrainedBaseElement : TreeNode
     {
         
     }
-    public UnconstrainedBaseElement(IConstrainedOutputOperator<UnconstrainedBaseElement> op, bool iSE = false)
+    public UnconstrainedBaseElement(IConstrainedOutputOperator<IUnconstrainedOutputBase> op)
     {
         
     }
@@ -30,13 +30,48 @@ public abstract class UnconstrainedBaseElement : TreeNode
 	}
 }
 
-public abstract class ConstrainedBaseElement<ImpType> : UnconstrainedBaseElement where ImpType : IElementImplementer
+public interface IUnconstrainedOutputBase
+{
+    
+}
+
+public interface IConstrainedOutputBase<out NType> : IUnconstrainedOutputBase where NType : IElementImplementer
+{
+    NType GetNode();
+}
+
+public abstract class ConstrainedBaseElement<ImpType> : UnconstrainedBaseElement, IConstrainedOutputBase<ImpType> where ImpType : IElementImplementer
 {
     public ImpType? node;
     public override bool IsCompatibleNode(IElementImplementer e)
 	{
 		return e is ImpType;
 	}
+
+    public ImpType GetNode()
+    {
+        return node!;
+    }
+    public ConstrainedBaseElement(IConstrainedOutputOperator<IConstrainedOutputBase<IElementImplementer>> op) : base(op)
+    {
+        ConstrainedOutputOperator = (IConstrainedOutputOperator<TreeNode>)op; //TODO: Handle better
+        if (op is OperatorBase o)
+        {
+            Operator = o;
+            SubNode1 = o.GetGenericSubNode1();
+            SubNode2 = o.GetGenericSubNode2();
+            if (node is TreeNode t)
+            {
+                t.Operator = o;
+                t.ConstrainedOutputOperator = (IConstrainedOutputOperator<TreeNode>)op; //TODO: Handle better
+                t.SubNode1 = o.GetGenericSubNode1();
+                t.SubNode2 = o.GetGenericSubNode2();
+            }
+        } else
+        {
+            Operator = new INVALID_OPERATOR("Constrained Base Element operator argument does not derive from OperatorBase", false);
+        }
+    }
 
     public ConstrainedBaseElement(IElementImplementer i)
 	{
@@ -55,26 +90,7 @@ public abstract class ConstrainedBaseElement<ImpType> : UnconstrainedBaseElement
         this.MakeVariable(vN, vD);
         //this.ReplaceAsVariable();
     }
-    public ConstrainedBaseElement(IConstrainedOutputOperator<UnconstrainedBaseElement> op, bool iSE = false)
-    {
-        ConstrainedOutputOperator = op;
-        if (op is OperatorBase o)
-        {
-            Operator = o;
-            SubNode1 = o.GetGenericSubNode1();
-            SubNode2 = o.GetGenericSubNode2();
-            if (node is TreeNode t)
-            {
-                t.Operator = o;
-                t.ConstrainedOutputOperator = op;
-                t.SubNode1 = o.GetGenericSubNode1();
-                t.SubNode2 = o.GetGenericSubNode2();
-            }
-        } else
-        {
-            Operator = new INVALID_OPERATOR("Constrained Base Element operator argument does not derive from OperatorBase", false);
-        }
-    }
+    
     public ConstrainedBaseElement()
     {
         

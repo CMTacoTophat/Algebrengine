@@ -5,6 +5,10 @@ using ICTSEN_Generic = IConstrainedTrigonometricScalarElement<IUnconstrainedTrig
 
 public class TrigonometricScalarElementNode : ConstrainedBaseElement<ICTSEN_Generic>
 {
+	public TrigonometricScalarElementNode(IConstrainedOutputOperator<IConstrainedOutputBase<IUnconstrainedTrigonometricScalarElement>> op) : base(op)
+    {
+        
+    }
 	public TrigonometricScalarElementNode(IUnconstrainedTrigonometricScalarElement i) : base(i)
 	{
 	}
@@ -16,10 +20,6 @@ public class TrigonometricScalarElementNode : ConstrainedBaseElement<ICTSEN_Gene
 	{
 		
 	}
-	public TrigonometricScalarElementNode(IConstrainedOutputOperator<TrigonometricScalarElementNode> op, bool iSE = false) : base(op, iSE)
-    {
-        
-    }
 	public TrigonometricScalarElementNode()
 	{
 		
