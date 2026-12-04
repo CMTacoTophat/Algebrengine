@@ -2,6 +2,14 @@ using AlgebrengineLib.ElementaryAlgebra;
 
 namespace AlgebrengineLib.Trigonometry.P_Identities;
 
+/*
+	1. sin(-theta) = -sin(theta)
+	2. cos(-theta) = cos(theta)
+	3. tan(-theta) = -tan(theta)
+	4. cot(-theta) = -cot(theta)
+	5. csc(-theta) = -csc(theta)
+	6. sec(-theta) = sec(theta) 
+*/
 
 public class P_EvenOdd_Sin : PropertyBase<AlgebraElementNode>
 {

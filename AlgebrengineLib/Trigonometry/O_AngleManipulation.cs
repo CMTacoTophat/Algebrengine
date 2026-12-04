@@ -45,3 +45,27 @@ public class O_AngleMultiplication : OperatorBase<TrigonometricAngleElementNode,
 }
 
 //TODO: Add subtraction and division operators for trig angles
+public class O_AngleSubtraction : OperatorBase<TrigonometricAngleElementNode, TrigonometricAngleElementNode, TrigonometricAngleElementNode>
+{
+	public O_AngleSubtraction(IUnconstrainedTrigonometricAngleElement sn1, IUnconstrainedTrigonometricAngleElement sn2) : base(new TrigonometricAngleElementNode(sn1), new TrigonometricAngleElementNode(sn2))
+	{
+		
+	}
+	public O_AngleSubtraction(TrigonometricAngleElementNode sn1, TrigonometricAngleElementNode sn2) : base(sn1, sn2)
+	{
+		
+	}
+	public O_AngleSubtraction(TrigAngle sn1, TrigAngle sn2) : base(new(sn1), new(sn2))
+	{
+		
+	}
+    public override bool Commutative {get {return false;}}
+    public override Type[] Associatives {get {return [];}}
+    public override string TextRep {get {return " - ";}}
+
+	protected override PropertyBase<TrigonometricAngleElementNode> simplificationProperty {get
+		{
+			return new P_Simplify_AngleSubtraction();
+		}
+	} 
+}

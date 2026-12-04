@@ -50,3 +50,30 @@ public class P_Simplify_AngleMultiplication : PropertyBase<TrigonometricAngleEle
         }
     }
 }
+
+public class P_Simplify_AngleSubtraction : PropertyBase<TrigonometricAngleElementNode>
+{
+    protected override TrigonometricAngleElementNode InputBaseTopo {get
+        {
+            //A - B = C
+            TrigonometricAngleElementNode A = new("prop_simplify_subtraction_a", "a");
+			TrigonometricAngleElementNode B = new("prop_simplify_subtraction_b", "b");
+
+            TrigonometricAngleElementNode ABDiff = new(new O_AngleSubtraction(A, B));
+            return ABDiff;
+        }
+    }
+
+    protected override TrigonometricAngleElementNode OutputBaseTopo {get
+        {
+            //A - B = C
+			TrigonometricAngleElementNode A = new("prop_simplify_exponentiation_a", "a");
+			TrigonometricAngleElementNode B = new("prop_simplify_exponentiation_b", "b");
+			
+            B.node!.Negate();
+
+			TrigonometricAngleElementNode C = new(A.node!.Add(B.node!));
+			return C;
+        }
+    }
+}
