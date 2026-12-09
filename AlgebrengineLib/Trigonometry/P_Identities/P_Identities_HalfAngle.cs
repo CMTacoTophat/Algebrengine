@@ -33,13 +33,13 @@ public class P_HalfAngle_Sin : PropertyBase<AlgebraElementNode>
 			TrigonometricAngleElementNode T = new("prop_ha_sin_theta", "theta");
 			AlgebraElementNode CosFunc = new(new O_Cos(new(), T));
 
-			AlgebraElementNode UnityNode = new(new Number(1));
+			Number UnityNode = new(1);
 			AlgebraElementNode Numer = new(new O_Subtraction(UnityNode, CosFunc));
 
-			AlgebraElementNode Denom = new(new Number(2));
+			Number Denom = new(2);
 			AlgebraElementNode Radicand = new(new O_Division(Numer, Denom));
 
-			AlgebraElementNode Square = new(new Number(2));
+			Number Square = new(2);
 			AlgebraElementNode Sqrt = new(new O_Root(Square, Radicand));
 
 			AlgebraElementNode End = new(new O_PlusMinus(new(), Sqrt));
@@ -69,13 +69,13 @@ public class P_HalfAngle_Cos : PropertyBase<AlgebraElementNode>
 			TrigonometricAngleElementNode T = new("prop_ha_cos_theta", "theta");
 			AlgebraElementNode CosFunc = new(new O_Cos(new(), T));
 
-			AlgebraElementNode UnityNode = new(new Number(1));
+			Number UnityNode = new(1);
 			AlgebraElementNode Numer = new(new O_Addition(UnityNode, CosFunc));
 
-			AlgebraElementNode Denom = new(new Number(2));
+			Number Denom = new(2);
 			AlgebraElementNode Radicand = new(new O_Division(Numer, Denom));
 
-			AlgebraElementNode Square = new(new Number(2));
+			Number Square = new(2);
 			AlgebraElementNode Sqrt = new(new O_Root(Square, Radicand));
 
 			AlgebraElementNode End = new(new O_PlusMinus(new(), Sqrt));
@@ -109,16 +109,16 @@ public class P_HalfAngle_Tan_1 : PropertyBase<AlgebraElementNode>
 
 			AlgebraElementNode CosFunc1 = new(new O_Cos(new(), T1));
 
-			AlgebraElementNode UnityNode1 = new(new Number(1));
+			Number UnityNode1 = new(1);
 			AlgebraElementNode Numer = new(new O_Subtraction(UnityNode1, CosFunc1));
 
 			AlgebraElementNode CosFunc2 = new(new O_Cos(new(), T2));
 
-			AlgebraElementNode UnityNode2 = new(new Number(1));
+			Number UnityNode2 = new(1);
 			AlgebraElementNode Denom = new(new O_Addition(UnityNode2, CosFunc2));
 
 			AlgebraElementNode Radicand = new(new O_Division(Numer, Denom));
-			AlgebraElementNode Square = new(new Number(2));
+			Number Square = new(2);
 			AlgebraElementNode Sqrt = new(new O_Root(Square, Radicand));
 
 			AlgebraElementNode End = new(new O_PlusMinus(new(), Sqrt));
@@ -151,8 +151,8 @@ public class P_HalfAngle_Tan_2 : PropertyBase<AlgebraElementNode>
 
 			AlgebraElementNode Numer = new(new O_Sin(new(), T1));
 
-			AlgebraElementNode UnityNode = new(new Number(1));
-			AlgebraElementNode Denom = new(new O_Addition(UnityNode, new(new O_Cos(new(), T2))));
+			Number UnityNode = new(1);
+			AlgebraElementNode Denom = new(new O_Addition(UnityNode, new AlgebraElementNode(new O_Cos(new(), T2))));
 
 			AlgebraElementNode Quotient = new(new O_Division(Numer, Denom));
 			return Quotient;
@@ -182,8 +182,8 @@ public class P_HalfAngle_Tan_3 : PropertyBase<AlgebraElementNode>
 			TrigonometricAngleElementNode T1 = new("prop_ha_tan_3_theta", "theta");
 			TrigonometricAngleElementNode T2 = new("prop_ha_tan_3_theta", "theta");
 
-			AlgebraElementNode UnityNode = new(new Number(1));
-			AlgebraElementNode Numer = new(new O_Subtraction(UnityNode, new(new O_Cos(new(), T1))));
+			Number UnityNode = new(1);
+			AlgebraElementNode Numer = new(new O_Subtraction(UnityNode, new AlgebraElementNode(new O_Cos(new(), T1))));
 
 			AlgebraElementNode Denom = new(new O_Sin(new(), T2));
 

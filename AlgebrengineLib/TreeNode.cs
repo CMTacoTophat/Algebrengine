@@ -100,7 +100,7 @@ public class TreeNode
 		textualDisplayValue = varDisplay;
 	}
 
-	public TreeNode GenerateCopy(bool recurse = true)
+	public virtual TreeNode GenerateCopy(bool recurse = true)
 	{
 		if (this.isEndValue) {
 			return (TreeNode)MemberwiseClone();
@@ -203,8 +203,6 @@ public class TreeNode
 	{
 		if (canConnect) { 
 			Store.AddVariable(varName, varNode, out bool s); 
-			//TODO: Figure out how to add support for multiple of the same quantity
-			//ex. in sin(x)^2 + cos(x)^2 = 1, x has to be the same in multiple arguments
 			if (!s) Console.WriteLine("Error: could not connect variable!");
 		}
 	}
@@ -378,6 +376,23 @@ public class TreeNode
 		}
 
 		return "(" + SubNode1.GetTextualRepresentation() + Operator.TextRep + SubNode2.GetTextualRepresentation() + ")";
+	}
+
+	public TreeNode GetNodeFromDirection(Direction d, int depth = 0)
+	{
+		if (isEndValue)
+		{
+			return this;
+		}
+
+		TreeNode next = d.PickNext(SubNode1, SubNode2, depth);
+		if (next == this)
+		{
+			return this;
+		} else
+		{
+			return next.GetNodeFromDirection(d, depth + 1);
+		}
 	}
 
 	//===============================================================================================================================

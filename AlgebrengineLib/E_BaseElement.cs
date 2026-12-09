@@ -8,8 +8,6 @@ namespace AlgebrengineLib;
 
 //this is the interface to be inherited by any elements DEFINED FOR THE NAMESPACE
 //See the linear algebra, complex number, and basics libraries for examples
-
-//TODO: Add support for generating a copy, and then carrying over the node
 public abstract class UnconstrainedBaseElement : TreeNode
 {
     public UnconstrainedBaseElement(string vN, string vD) : base(vN, vD)
@@ -54,7 +52,7 @@ public abstract class ConstrainedBaseElement<ImpType> : UnconstrainedBaseElement
     }
     public ConstrainedBaseElement(IConstrainedOutputOperator<IConstrainedOutputBase<IElementImplementer>> op) : base(op)
     {
-        ConstrainedOutputOperator = (IConstrainedOutputOperator<TreeNode>)op; //TODO: Handle better
+        ConstrainedOutputOperator = (IConstrainedOutputOperator<TreeNode>)op; 
         if (op is OperatorBase o)
         {
             Operator = o;
@@ -63,7 +61,7 @@ public abstract class ConstrainedBaseElement<ImpType> : UnconstrainedBaseElement
             if (node is TreeNode t)
             {
                 t.Operator = o;
-                t.ConstrainedOutputOperator = (IConstrainedOutputOperator<TreeNode>)op; //TODO: Handle better
+                t.ConstrainedOutputOperator = (IConstrainedOutputOperator<TreeNode>)op;
                 t.SubNode1 = o.GetGenericSubNode1();
                 t.SubNode2 = o.GetGenericSubNode2();
             }
@@ -73,15 +71,20 @@ public abstract class ConstrainedBaseElement<ImpType> : UnconstrainedBaseElement
         }
     }
 
+    public ConstrainedBaseElement(ImpType i)
+    {
+        node = i;
+    }
+
     public ConstrainedBaseElement(IElementImplementer i)
 	{
 		if (i is TreeNode && i is ImpType n)
 		{
-			//TODO: Figure out what to REALLY do here
+			//NOTE: may need better handling here
             node = n;
 		} else
 		{
-			// Figure out
+			// ???
 		}
         
 	}
@@ -93,6 +96,24 @@ public abstract class ConstrainedBaseElement<ImpType> : UnconstrainedBaseElement
     
     public ConstrainedBaseElement()
     {
+        
+    }
+
+    public override TreeNode GenerateCopy(bool recurse = true)
+    {
+        string msg = "";
+        try
+        {
+            if (node is TreeNode t)
+            {
+                return (TreeNode)Activator.CreateInstance(this.GetType(), t.GenerateCopy(recurse))!;
+            }
+        } catch (Exception e)
+        {
+            msg = e.Message;
+        }
+        
+        return INVALID_ELEMENT("Failed to generate base element copy: " + msg);
         
     }
 }

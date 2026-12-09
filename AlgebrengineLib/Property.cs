@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace AlgebrengineLib;
 
 //Since trees are not constructed with properties, but they are things applied later, strict type forcing
@@ -11,7 +13,9 @@ public abstract class PropertyBase<T> where T : TreeNode, new()
 {
 	public bool enabled = true;
 	protected abstract T InputBaseTopo { get; }
+	public virtual T GetInputBaseTopology() {return InputBaseTopo;}
 	protected abstract T OutputBaseTopo { get; }
+	public virtual T GetOutputBaseTopology() {return OutputBaseTopo;}
 	public virtual T Apply(T t, out bool success) {return DefaultApply(t, out success);}
 	public virtual bool CanBeApplied(T t) { return true; }
 	
@@ -39,5 +43,66 @@ public abstract class PropertyBase<T> where T : TreeNode, new()
 		result = (T)OutputBaseTopo.GenerateCopy(); 
 		result.ReplaceAsVariable(true);
 		return result;
+	}
+}
+
+
+//=================================================================================================
+//=================================================================================================
+//=================================================================================================
+
+
+/*
+	This class is meant to compile properties into a sort of chain, such that, while running,
+	users can simplify steps when problem solving to reduce tedium, or potentially discover an
+	existing property on their own for educational purposes
+*/
+
+// FUTURE to-do: add the ability to compare stack properties to existing ones, and trigger something
+// (the student(?) discovered something on their own!)
+public class StackProperty<T> : PropertyBase<T> where T : TreeNode, new()
+{
+	protected T? StartingTopo; //if necessary
+	protected Stack<PropertyBase<T>> Properties = new();
+	protected Stack<Direction> ApplySpots = new();
+	protected Stack<T> FullTrees = new();
+
+    protected override T InputBaseTopo
+	{
+		get {return Properties.Last().GetInputBaseTopology();}
+	}
+
+    protected override T OutputBaseTopo 
+	{
+		get {return Properties.Peek().GetOutputBaseTopology();}
+	}
+
+	public void AddProperty(PropertyBase<T> prop, Direction appSpot, out bool success)
+	{
+		/*
+
+		EXPLANATION: a copy is made of the last full tree. Then, it check if the property can be applied where it says it can.
+		If so, replace the copy with the new property applied, which makes it the new full tree, before pushing this new property
+		and the application spot.
+
+		*/
+		T copy = (T)FullTrees.Peek().GenerateCopy();
+
+		if (TreeNode.CheckIfSimilar(copy.GetNodeFromDirection(appSpot), prop.GetInputBaseTopology(), true, true, true))
+		{
+			ApplySpots.Push(appSpot);
+			copy.ReplaceAsVariable(true);
+			FullTrees.Push(copy);
+			Properties.Push(prop);
+
+			success = true;
+		}
+		success = false;
+	}
+
+	public StackProperty(PropertyBase<T> startProp, T startTopo, Direction appSpot)
+	{
+		StartingTopo = startTopo;
+		AddProperty(startProp, appSpot, out _); //TODO: Handle better
 	}
 }
