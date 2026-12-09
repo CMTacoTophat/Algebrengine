@@ -12,8 +12,7 @@ public class P_Distributive_Forward : PropertyBase<AlgebraElementNode>
             AlgebraElementNode C = new("prop_distributive_forward_c", "C");
 
             AlgebraElementNode BCSum = new(new O_Addition(B.node!, C.node!));
-            AlgebraElementNode AProd = new(new O_Multiplication(A.node!, BCSum.node!)); 
-            //TODO: Verify using the node property of an ElementNode properly represents the tree
+            AlgebraElementNode AProd = new(new O_Multiplication(A.node!, BCSum.node!));
 
             return AProd;
         }

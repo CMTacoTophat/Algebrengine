@@ -52,8 +52,6 @@ public interface ITrigonometricScalarImplementer<TSelf> : IConstrainedTrigonomet
 	
 }
 
-//TODO: Add equality interfaces to trigonometry
-
 // Node for the input to trigonometric functions - can be, but not 
 public class TrigScalar : TreeNode, IConstrainedTrigonometricScalarElement<TrigScalar, TrigScalar>
 {

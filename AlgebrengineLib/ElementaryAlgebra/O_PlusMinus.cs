@@ -1,6 +1,6 @@
 namespace AlgebrengineLib.ElementaryAlgebra;
 
-//TODO: Develop this further when equations are properly implemented
+//Future TO-DO: Develop this further when equations are properly implemented
 public class O_PlusMinus : OperatorBase<AlgebraElementNode, TreeNode, AlgebraElementNode>
 {
     public bool flipped = false; //for keeping track of which is +- and which is -+ in an equation with multiple of them

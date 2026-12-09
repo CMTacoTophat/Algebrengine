@@ -44,7 +44,6 @@ public class O_AngleMultiplication : OperatorBase<TrigonometricAngleElementNode,
     protected override PropertyBase<TrigonometricAngleElementNode> simplificationProperty {get {return new P_Simplify_AngleMultiplication();}}
 }
 
-//TODO: Add subtraction and division operators for trig angles
 public class O_AngleSubtraction : OperatorBase<TrigonometricAngleElementNode, TrigonometricAngleElementNode, TrigonometricAngleElementNode>
 {
 	public O_AngleSubtraction(IUnconstrainedTrigonometricAngleElement sn1, IUnconstrainedTrigonometricAngleElement sn2) : base(new TrigonometricAngleElementNode(sn1), new TrigonometricAngleElementNode(sn2))

@@ -123,11 +123,9 @@ public class ImaginaryNumber : TreeNode
         ki = j, and ik = -j
     */
 
-    //Possibly TODO: Given the possibility of having i*j*k as its own multiplication, add a three-multiply
     //WARNING: INTENDED TO BE CALLED WITH this AS SubNode1 AND other AS SubNode2
     public ImaginaryNumber Multiply(ImaginaryNumber other)
     {
-        //TODO: Confirm logic
         ComplexUnit c;
         bool negate = false;
 

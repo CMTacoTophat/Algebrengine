@@ -18,7 +18,7 @@ public class P_HalfAngle_Sin : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //sin(x/2) = +-sqrt((1 - cos(x)) / 2)
-			TrigonometricAngleElementNode T = new("prop_ha_sin_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_ha_sin_theta", "θ");
 			TrigonometricAngleElementNode Half = new(new TrigAngle(1/2));
 			TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(Half, T));
 
@@ -30,7 +30,7 @@ public class P_HalfAngle_Sin : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_ha_sin_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_ha_sin_theta", "θ");
 			AlgebraElementNode CosFunc = new(new O_Cos(new(), T));
 
 			Number UnityNode = new(1);
@@ -54,7 +54,7 @@ public class P_HalfAngle_Cos : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //sin(x/2) = +-sqrt((1 - cos(x)) / 2)
-			TrigonometricAngleElementNode T = new("prop_ha_cos_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_ha_cos_theta", "θ");
 			TrigonometricAngleElementNode Half = new(new TrigAngle(1/2));
 			TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(Half, T));
 
@@ -66,7 +66,7 @@ public class P_HalfAngle_Cos : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_ha_cos_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_ha_cos_theta", "θ");
 			AlgebraElementNode CosFunc = new(new O_Cos(new(), T));
 
 			Number UnityNode = new(1);
@@ -90,7 +90,7 @@ public class P_HalfAngle_Tan_1 : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //tan(x/2) = +-sqrt((1 - cos(x)) / (1 + cos(x)))
-			TrigonometricAngleElementNode T = new("prop_ha_tan_1_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_ha_tan_1_theta", "θ");
 			TrigonometricAngleElementNode Half = new(new TrigAngle(1/2));
 			TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(Half, T));
 
@@ -104,8 +104,8 @@ public class P_HalfAngle_Tan_1 : PropertyBase<AlgebraElementNode>
 		get
 		{
 			//NOTE: separate objects must be used so they can keep track of separate parents/children and such.
-			TrigonometricAngleElementNode T1 = new("prop_ha_tan_1_theta", "theta");
-			TrigonometricAngleElementNode T2 = new("prop_ha_tan_1_theta", "theta");
+			TrigonometricAngleElementNode T1 = new("prop_ha_tan_1_theta", "θ");
+			TrigonometricAngleElementNode T2 = new("prop_ha_tan_1_theta", "θ");
 
 			AlgebraElementNode CosFunc1 = new(new O_Cos(new(), T1));
 
@@ -133,7 +133,7 @@ public class P_HalfAngle_Tan_2 : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //tan(x/2) = sin(x)/(1 + cos(x))
-			TrigonometricAngleElementNode T = new("prop_ha_tan_2_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_ha_tan_2_theta", "θ");
 			TrigonometricAngleElementNode Half = new(new TrigAngle(1/2));
 			TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(Half, T));
 
@@ -146,8 +146,8 @@ public class P_HalfAngle_Tan_2 : PropertyBase<AlgebraElementNode>
 	{
 		get
 		{
-			TrigonometricAngleElementNode T1 = new("prop_ha_tan_2_theta", "theta");
-			TrigonometricAngleElementNode T2 = new("prop_ha_tan_2_theta", "theta");
+			TrigonometricAngleElementNode T1 = new("prop_ha_tan_2_theta", "θ");
+			TrigonometricAngleElementNode T2 = new("prop_ha_tan_2_theta", "θ");
 
 			AlgebraElementNode Numer = new(new O_Sin(new(), T1));
 
@@ -166,7 +166,7 @@ public class P_HalfAngle_Tan_3 : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //tan(x/2) = (1 - cos(x))/sin(x)
-			TrigonometricAngleElementNode T = new("prop_ha_tan_3_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_ha_tan_3_theta", "θ");
 			TrigonometricAngleElementNode Half = new(new TrigAngle(1/2));
 			TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(Half, T));
 
@@ -179,8 +179,8 @@ public class P_HalfAngle_Tan_3 : PropertyBase<AlgebraElementNode>
 	{
 		get
 		{
-			TrigonometricAngleElementNode T1 = new("prop_ha_tan_3_theta", "theta");
-			TrigonometricAngleElementNode T2 = new("prop_ha_tan_3_theta", "theta");
+			TrigonometricAngleElementNode T1 = new("prop_ha_tan_3_theta", "θ");
+			TrigonometricAngleElementNode T2 = new("prop_ha_tan_3_theta", "θ");
 
 			Number UnityNode = new(1);
 			AlgebraElementNode Numer = new(new O_Subtraction(UnityNode, new AlgebraElementNode(new O_Cos(new(), T1))));

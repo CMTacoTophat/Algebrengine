@@ -13,8 +13,8 @@ public class P_AngleWrap : PropertyBase<TrigonometricAngleElementNode>
     {
         get
         {
-            TrigonometricAngleElementNode T = new("prop_angwrap_theta", "theta");
-            TrigonometricAngleElementNode Offset = new(new TrigAngle(2 * Math.PI)); //TODO: Check this better (see other to-do)
+            TrigonometricAngleElementNode T = new("prop_angwrap_theta", "θ");
+            TrigonometricAngleElementNode Offset = new(new TrigAngle(2 * Math.PI));
             TrigonometricAngleElementNode Arg = new(new O_AngleAddition(T, Offset));
             return Arg;
         }
@@ -24,7 +24,7 @@ public class P_AngleWrap : PropertyBase<TrigonometricAngleElementNode>
     {
         get
         {
-            return new("prop_angwrap_theta", "theta");
+            return new("prop_angwrap_theta", "θ");
         }
     }
 }

@@ -127,7 +127,7 @@ public class P_Simplify_Division : PropertyBase<AlgebraElementNode>
 			
             if (B.node is Number n && n.NumberVal == 0)
             {
-                //TODO: return something undefined here
+                return TreeNode.INVALID_ELEMENT<AlgebraElementNode>("divided by 0", true);
             }
 
             B.node!.Invert();

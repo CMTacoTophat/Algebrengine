@@ -17,7 +17,7 @@ public class P_ProdSum_CC : PropertyBase<AlgebraElementNode>
         get
         {
             // cos(x)cos(y) = 1/2(cos(x - y) + cos(x + y))
-            TrigonometricAngleElementNode T1 = new("prop_prodsum_1_theta_1", "theta");
+            TrigonometricAngleElementNode T1 = new("prop_prodsum_1_theta_1", "θ");
             TrigonometricAngleElementNode T2 = new("prop_prodsum_1_theta_2", "phi");
 
             AlgebraElementNode CosFunc1 = new(new O_Cos(new(), T1));
@@ -33,8 +33,8 @@ public class P_ProdSum_CC : PropertyBase<AlgebraElementNode>
         get
         {
             //reminder: each tree node must be a unique object!
-            TrigonometricAngleElementNode T1_1 = new("prop_prodsum_1_theta_1", "theta"); //first x
-            TrigonometricAngleElementNode T1_2 = new("prop_prodsum_1_theta_1", "theta"); //second x
+            TrigonometricAngleElementNode T1_1 = new("prop_prodsum_1_theta_1", "θ"); //first x
+            TrigonometricAngleElementNode T1_2 = new("prop_prodsum_1_theta_1", "θ"); //second x
             TrigonometricAngleElementNode T2_1 = new("prop_prodsum_1_theta_2", "phi"); //first y
             TrigonometricAngleElementNode T2_2 = new("prop_prodsum_1_theta_2", "phi"); //second y
 
@@ -61,7 +61,7 @@ public class P_ProdSum_SC : PropertyBase<AlgebraElementNode>
         get
         {
             // sin(x)cos(y) = 1/2(sin(x + y) + sin(x - y))
-            TrigonometricAngleElementNode T1 = new("prop_prodsum_2_theta_1", "theta");
+            TrigonometricAngleElementNode T1 = new("prop_prodsum_2_theta_1", "θ");
             TrigonometricAngleElementNode T2 = new("prop_prodsum_2_theta_2", "phi");
 
             AlgebraElementNode CosFunc = new(new O_Cos(new(), T1));
@@ -76,8 +76,8 @@ public class P_ProdSum_SC : PropertyBase<AlgebraElementNode>
     {
         get
         {
-            TrigonometricAngleElementNode T1_1 = new("prop_prodsum_2_theta_1", "theta"); //first x
-            TrigonometricAngleElementNode T1_2 = new("prop_prodsum_2_theta_1", "theta"); //second x
+            TrigonometricAngleElementNode T1_1 = new("prop_prodsum_2_theta_1", "θ"); //first x
+            TrigonometricAngleElementNode T1_2 = new("prop_prodsum_2_theta_1", "θ"); //second x
             TrigonometricAngleElementNode T2_1 = new("prop_prodsum_2_theta_2", "phi"); //first y
             TrigonometricAngleElementNode T2_2 = new("prop_prodsum_2_theta_2", "phi"); //second y
 
@@ -107,7 +107,7 @@ public class P_ProdSum_SS : PropertyBase<AlgebraElementNode>
         get
         {
             // sin(x)sin(y) = 1/2(cos(x - y) - cos(x + y))
-            TrigonometricAngleElementNode T1 = new("prop_prodsum_3_theta_1", "theta");
+            TrigonometricAngleElementNode T1 = new("prop_prodsum_3_theta_1", "θ");
             TrigonometricAngleElementNode T2 = new("prop_prodsum_3_theta_2", "phi");
 
             AlgebraElementNode SinFunc1 = new(new O_Sin(new(), T1));
@@ -123,8 +123,8 @@ public class P_ProdSum_SS : PropertyBase<AlgebraElementNode>
         get
         {
             //reminder: each tree node must be a unique object!
-            TrigonometricAngleElementNode T1_1 = new("prop_prodsum_3_theta_1", "theta"); //first x
-            TrigonometricAngleElementNode T1_2 = new("prop_prodsum_3_theta_1", "theta"); //second x
+            TrigonometricAngleElementNode T1_1 = new("prop_prodsum_3_theta_1", "θ"); //first x
+            TrigonometricAngleElementNode T1_2 = new("prop_prodsum_3_theta_1", "θ"); //second x
             TrigonometricAngleElementNode T2_1 = new("prop_prodsum_3_theta_2", "phi"); //first y
             TrigonometricAngleElementNode T2_2 = new("prop_prodsum_3_theta_2", "phi"); //second y
 
@@ -151,7 +151,7 @@ public class P_ProdSum_CS : PropertyBase<AlgebraElementNode>
         get
         {
             // cos(x)sin(y) = 1/2(sin(x + y) - sin(x - y))
-            TrigonometricAngleElementNode T1 = new("prop_prodsum_4_theta_1", "theta");
+            TrigonometricAngleElementNode T1 = new("prop_prodsum_4_theta_1", "θ");
             TrigonometricAngleElementNode T2 = new("prop_prodsum_4_theta_2", "phi");
 
             AlgebraElementNode CosFunc1 = new(new O_Cos(new(), T1));
@@ -166,8 +166,8 @@ public class P_ProdSum_CS : PropertyBase<AlgebraElementNode>
     {
         get
         {
-            TrigonometricAngleElementNode T1_1 = new("prop_prodsum_4_theta_1", "theta"); //first x
-            TrigonometricAngleElementNode T1_2 = new("prop_prodsum_4_theta_1", "theta"); //second x
+            TrigonometricAngleElementNode T1_1 = new("prop_prodsum_4_theta_1", "θ"); //first x
+            TrigonometricAngleElementNode T1_2 = new("prop_prodsum_4_theta_1", "θ"); //second x
             TrigonometricAngleElementNode T2_1 = new("prop_prodsum_4_theta_2", "phi"); //first y
             TrigonometricAngleElementNode T2_2 = new("prop_prodsum_4_theta_2", "phi"); //second y
 

@@ -102,7 +102,7 @@ public class O_Root : OperatorBase<AlgebraElementNode, AlgebraElementNode, Algeb
 {
     public override bool Commutative {get {return false;}}
     public override Type[] Associatives {get {return [];}}
-    public override string TextRep {get {return " rt ";}} //TODO: Get better symbol
+    public override string TextRep {get {return " √ ";}}
 
     //NOTE: FIRST ARGUMENT IS THE INVERSE POWER
     //ex. new O_Root(2, 16) corresponds to sqrt(16) = 4

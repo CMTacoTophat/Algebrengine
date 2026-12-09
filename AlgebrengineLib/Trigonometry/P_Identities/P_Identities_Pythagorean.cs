@@ -14,7 +14,7 @@ public class P_Pythagorean_SC : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode InputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_pythagorean_1_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_pythagorean_1_theta", "θ");
             TrigonometricScalarElementNode SinNode = new(new O_Sin(new(), T));
             TrigonometricScalarElementNode CosNode = new(new O_Cos(new(), T));
 
@@ -39,7 +39,7 @@ public class P_Pythagorean_TS : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode InputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_pythagorean_2_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_pythagorean_2_theta", "θ");
             //tan^2 + 1 = sec^2
             TrigonometricScalarElementNode TanNode = new(new O_Tan(new(), T));
             AlgebraElementNode Tan2Node = new(new O_Power(TanNode.node!, new Number(2)));
@@ -53,7 +53,7 @@ public class P_Pythagorean_TS : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_pythagorean_2_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_pythagorean_2_theta", "θ");
             TrigonometricScalarElementNode SecNode = new(new O_Sec(new(), T));
             AlgebraElementNode Sec2Node = new(new O_Power(SecNode.node!, new Number(2)));
 
@@ -67,7 +67,7 @@ public class P_Pythagorean_CC : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode InputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_pythagorean_3_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_pythagorean_3_theta", "θ");
             //cot^2 + 1 = csc^2
             TrigonometricScalarElementNode CotNode = new(new O_Cot(new(), T));
             AlgebraElementNode Cot2Node = new(new O_Power(CotNode.node!, new Number(2)));
@@ -81,7 +81,7 @@ public class P_Pythagorean_CC : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_pythagorean_3_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_pythagorean_3_theta", "θ");
             TrigonometricScalarElementNode CscNode = new(new O_Csc(new(), T));
             AlgebraElementNode Sec2Node = new(new O_Power(CscNode.node!, new Number(2)));
 

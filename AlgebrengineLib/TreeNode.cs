@@ -14,7 +14,6 @@ public class TreeNode
 	public IConstrainedOutputOperator<TreeNode> ConstrainedOutputOperator = new INVALID_OPERATOR("TreeNode C. O. Operator not set", true);
 
 	public bool isEndValue; //if it is a leaf
-	//TODO: overload equality operators for nodes where this is important (like scalars) (also actually USE the == operator for checking)
 	public bool checkForEqualValue = true; //for CheckIfSimilar, if it should specifically check this node's value
 	public TreeNode Parent = INVALID_ELEMENT("TreeNode Parent not set", true);
 	public int sNNumberForParent = -1; //ONE OR TWO
@@ -421,7 +420,7 @@ public class TreeNode
 //===========================================================================================
 //===========================================================================================
 
-//TODO: Flesh these out
+//Future TO-DO: Flesh these out
 public class Equation : TreeNode
 {
 	public Equation() : base()

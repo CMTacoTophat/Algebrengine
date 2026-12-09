@@ -7,7 +7,7 @@ namespace AlgebrengineLib.Trigonometry;
 //NOTE: Only the non-inverted trig functions have required methods in the element implementers, as you can invert
 //what comes after, as its likely to be a scalar of some sort
 
-//TODO: Add hyperbolic functions (at least when the properties for these are finished)
+//Future TO-DO: Add hyperbolic functions (at least when the properties for these are finished)
 public class O_Sin : OperatorBase<TrigonometricScalarElementNode, TreeNode, TrigonometricAngleElementNode>
 {
 	public O_Sin(TreeNode sn1, TrigAngle sn2) : base(sn1, new(sn2)) {}

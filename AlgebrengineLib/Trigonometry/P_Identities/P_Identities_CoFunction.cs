@@ -16,7 +16,7 @@ public class P_Cofunction_CS : PropertyBase<TrigonometricScalarElementNode>
 	{
 		get {
             //cos(pi/2 - theta) = sin(theta)
-			TrigonometricAngleElementNode T = new("prop_cofunc_1_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_1_theta", "θ");
             TrigonometricAngleElementNode Offset = new(new TrigAngle(-Math.PI / 2)); 
             //TODO: Add better equality checking for irrationals
             //(possibly a "multiple of pi" class?)
@@ -30,7 +30,7 @@ public class P_Cofunction_CS : PropertyBase<TrigonometricScalarElementNode>
 	protected override TrigonometricScalarElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_cofunc_1_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_1_theta", "θ");
             TrigonometricScalarElementNode SinFunc = new(new O_Sin(new(), T));
             return SinFunc;
 		}
@@ -43,7 +43,7 @@ public class P_Cofunction_SC : PropertyBase<TrigonometricScalarElementNode>
 	{
 		get {
             //sin(pi/2 - theta) = cos(theta)
-			TrigonometricAngleElementNode T = new("prop_cofunc_2_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_2_theta", "θ");
             TrigonometricAngleElementNode Offset = new(new TrigAngle(-Math.PI / 2));
             TrigonometricAngleElementNode Arg = new(new O_AngleAddition(T, Offset));
         
@@ -55,7 +55,7 @@ public class P_Cofunction_SC : PropertyBase<TrigonometricScalarElementNode>
 	protected override TrigonometricScalarElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_cofunc_2_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_2_theta", "θ");
             TrigonometricScalarElementNode SinFunc = new(new O_Sin(new(), T));
             return SinFunc;
 		}
@@ -68,7 +68,7 @@ public class P_Cofunction_TC : PropertyBase<TrigonometricScalarElementNode>
 	{
 		get {
             //tan(pi/2 - theta) = cot(theta)
-			TrigonometricAngleElementNode T = new("prop_cofunc_3_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_3_theta", "θ");
             TrigonometricAngleElementNode Offset = new(new TrigAngle(-Math.PI / 2)); 
             TrigonometricAngleElementNode Arg = new(new O_AngleAddition(T, Offset));
         
@@ -80,7 +80,7 @@ public class P_Cofunction_TC : PropertyBase<TrigonometricScalarElementNode>
 	protected override TrigonometricScalarElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_cofunc_3_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_3_theta", "θ");
             TrigonometricScalarElementNode CotFunc = new(new O_Cot(new(), T));
             return CotFunc;
 		}
@@ -93,7 +93,7 @@ public class P_Cofunction_CT : PropertyBase<TrigonometricScalarElementNode>
 	{
 		get {
             //sin(pi/2 - theta) = cos(theta)
-			TrigonometricAngleElementNode T = new("prop_cofunc_4_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_4_theta", "θ");
             TrigonometricAngleElementNode Offset = new(new TrigAngle(-Math.PI / 2));
             TrigonometricAngleElementNode Arg = new(new O_AngleAddition(T, Offset));
         
@@ -105,7 +105,7 @@ public class P_Cofunction_CT : PropertyBase<TrigonometricScalarElementNode>
 	protected override TrigonometricScalarElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_cofunc_4_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_4_theta", "θ");
             TrigonometricScalarElementNode TanFunc = new(new O_Tan(new(), T));
             return TanFunc;
 		}
@@ -118,7 +118,7 @@ public class P_Cofunction_SK : PropertyBase<TrigonometricScalarElementNode>
 	{
 		get {
             //sec(pi/2 - theta) = csc(theta)
-			TrigonometricAngleElementNode T = new("prop_cofunc_5_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_5_theta", "θ");
             TrigonometricAngleElementNode Offset = new(new TrigAngle(-Math.PI / 2)); 
             TrigonometricAngleElementNode Arg = new(new O_AngleAddition(T, Offset));
         
@@ -130,7 +130,7 @@ public class P_Cofunction_SK : PropertyBase<TrigonometricScalarElementNode>
 	protected override TrigonometricScalarElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_cofunc_5_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_5_theta", "θ");
             TrigonometricScalarElementNode CscFunc = new(new O_Csc(new(), T));
             return CscFunc;
 		}
@@ -143,8 +143,8 @@ public class P_Cofunction_KS : PropertyBase<TrigonometricScalarElementNode>
 	{
 		get {
             //csc(pi/2 - theta) = sec(theta)
-			TrigonometricAngleElementNode T = new("prop_cofunc_6_theta", "theta");
-            TrigonometricAngleElementNode Offset = new(new TrigAngle(-Math.PI / 2)); //TODO: Add better equality checking for irrationals
+			TrigonometricAngleElementNode T = new("prop_cofunc_6_theta", "θ");
+            TrigonometricAngleElementNode Offset = new(new TrigAngle(-Math.PI / 2)); 
             TrigonometricAngleElementNode Arg = new(new O_AngleAddition(T, Offset));
         
             TrigonometricScalarElementNode SinFunc = new(new O_Sin(new(), Arg));
@@ -155,7 +155,7 @@ public class P_Cofunction_KS : PropertyBase<TrigonometricScalarElementNode>
 	protected override TrigonometricScalarElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_cofunc_6_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_cofunc_6_theta", "θ");
             TrigonometricScalarElementNode SinFunc = new(new O_Sin(new(), T));
             return SinFunc;
 		}

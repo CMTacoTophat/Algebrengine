@@ -17,7 +17,7 @@ public class P_EvenOdd_Sin : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //sin(-theta) = -sin(theta)
-			TrigonometricAngleElementNode T = new("prop_evod_1_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_1_theta", "θ");
             TrigonometricAngleElementNode Negator = new(new TrigAngle(-1));
             TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(T, Negator));
         
@@ -29,7 +29,7 @@ public class P_EvenOdd_Sin : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_evod_1_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_1_theta", "θ");
             TrigonometricScalarElementNode SinFunc = new(new O_Sin(new(), T));
             TrigonometricScalarElementNode Negator = new(new TrigScalar(-1));
             
@@ -45,7 +45,7 @@ public class P_EvenOdd_Cos : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //cos(-theta) = cos(theta)
-			TrigonometricAngleElementNode T = new("prop_evod_2_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_2_theta", "θ");
             TrigonometricAngleElementNode Negator = new(new TrigAngle(-1));
             TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(T, Negator));
         
@@ -57,7 +57,7 @@ public class P_EvenOdd_Cos : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_evod_2_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_2_theta", "θ");
             AlgebraElementNode PosCos = new(new O_Cos(new(), T));
             return PosCos;
 		}
@@ -70,7 +70,7 @@ public class P_EvenOdd_Tan : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //tan(-theta) = -tan(theta)
-			TrigonometricAngleElementNode T = new("prop_evod_3_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_3_theta", "θ");
             TrigonometricAngleElementNode Negator = new(new TrigAngle(-1));
             TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(T, Negator));
         
@@ -82,7 +82,7 @@ public class P_EvenOdd_Tan : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_evod_3_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_3_theta", "θ");
             TrigonometricScalarElementNode TanFunc = new(new O_Tan(new(), T));
             TrigonometricScalarElementNode Negator = new(new TrigScalar(-1));
             
@@ -98,7 +98,7 @@ public class P_EvenOdd_Cot : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //cot(-theta) = -cot(theta)
-			TrigonometricAngleElementNode T = new("prop_evod_4_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_4_theta", "θ");
             TrigonometricAngleElementNode Negator = new(new TrigAngle(-1));
             TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(T, Negator));
         
@@ -110,7 +110,7 @@ public class P_EvenOdd_Cot : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_evod_4_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_4_theta", "θ");
             TrigonometricScalarElementNode CotFunc = new(new O_Cot(new(), T));
             TrigonometricScalarElementNode Negator = new(new TrigScalar(-1));
             
@@ -126,7 +126,7 @@ public class P_EvenOdd_Csc : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //csc(-theta) = -csc(theta)
-			TrigonometricAngleElementNode T = new("prop_evod_5_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_5_theta", "θ");
             TrigonometricAngleElementNode Negator = new(new TrigAngle(-1));
             TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(T, Negator));
         
@@ -138,7 +138,7 @@ public class P_EvenOdd_Csc : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_evod_5_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_5_theta", "θ");
             TrigonometricScalarElementNode CscFunc = new(new O_Csc(new(), T));
             TrigonometricScalarElementNode Negator = new(new TrigScalar(-1));
             
@@ -154,7 +154,7 @@ public class P_EvenOdd_Sec : PropertyBase<AlgebraElementNode>
 	{
 		get {
             //sec(-theta) = sec(theta)
-			TrigonometricAngleElementNode T = new("prop_evod_6_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_6_theta", "θ");
             TrigonometricAngleElementNode Negator = new(new TrigAngle(-1));
             TrigonometricAngleElementNode Arg = new(new O_AngleMultiplication(T, Negator));
         
@@ -166,7 +166,7 @@ public class P_EvenOdd_Sec : PropertyBase<AlgebraElementNode>
 	protected override AlgebraElementNode OutputBaseTopo
 	{
 		get {
-			TrigonometricAngleElementNode T = new("prop_evod_6_theta", "theta");
+			TrigonometricAngleElementNode T = new("prop_evod_6_theta", "θ");
             AlgebraElementNode PosSec = new(new O_Sec(new(), T));
             return PosSec;
 		}
