@@ -142,7 +142,6 @@ public class TreeNode
 			with one another. if it is true, this is considered instead of being an exact match, with the n1 being the base
 			and n2 being the extension.
 	*/
-	//TODO: Confirm this works
 	public static bool CheckIfSimilar(TreeNode n1, TreeNode n2, bool checkIfExtension = false, bool connectVariables = false, bool checkEqualValues = false)
 	{ //NOTE: Convention will be than n1 has the variables to be connected!
 		//Console.WriteLine("Checking " + msg);
@@ -158,12 +157,10 @@ public class TreeNode
 
 			//if they are both the end value
 			if (n1.isEndValue && n2.isEndValue && checkEqualValues && equalCheck) {
-				ConnectVariablesHelper(connectVariables, n1.variableName, n2);
-				return true;
+				return ConnectVariablesHelper(connectVariables, n1.variableName, n2);
 			//if there is a mismatch, but because n2 could be an extension
 			} else if (checkIfExtension && n1.isEndValue) { 
-				ConnectVariablesHelper(connectVariables, n1.variableName, n2);
-				return true;
+				return ConnectVariablesHelper(connectVariables, n1.variableName, n2);
 			//No way to save it
 			} else {
 				return false;
@@ -198,12 +195,20 @@ public class TreeNode
 
 		return similar;
 	}
-	private static void ConnectVariablesHelper(bool canConnect, string varName, TreeNode varNode)
+	private static bool ConnectVariablesHelper(bool canConnect, string varName, TreeNode varNode)
 	{
 		if (canConnect) { 
+			if (Store.HasVariable(varName))
+			{
+				return Store.GetVariable(varName, out _) == varNode; //NOTE: requires equality to be properly implemented
+				//if the store already has the variable saved as the node its trying to save it as,
+				//then it's fine. If it's trying to connect a different variable, then the topology must be different, so abort
+			}
 			Store.AddVariable(varName, varNode, out bool s); 
 			if (!s) Console.WriteLine("Error: could not connect variable!");
+			return s;
 		}
+		return true;
 	}
 
 	public void ReplaceAsVariable(bool recurse = false) {

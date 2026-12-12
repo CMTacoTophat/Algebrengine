@@ -78,7 +78,7 @@ public interface ILinearAlgebraImplementer<TSelf> : IConstrainedLinearAlgebraEle
 }
 
 
-public class Scalar : TreeNode, ILinearAlgebraImplementer<Scalar>
+public partial class Scalar : TreeNode, ILinearAlgebraImplementer<Scalar>
 {
 	private double scalarVal = double.NaN;
 	public double ScalarVal

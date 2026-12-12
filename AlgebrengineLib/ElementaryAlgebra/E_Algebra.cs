@@ -62,7 +62,7 @@ public interface IAlgebraImplementer<TSelf> : IConstrainedAlgebraElement<TSelf, 
 	
 }
 
-public class Number : TreeNode, IAlgebraImplementer<Number>
+public partial class Number : TreeNode, IAlgebraImplementer<Number>
 {
 	private double numberVal = float.NaN;
 	public double NumberVal

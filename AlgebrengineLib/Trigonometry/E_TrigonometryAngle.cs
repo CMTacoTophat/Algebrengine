@@ -34,9 +34,6 @@ public interface IUnconstrainedTrigonometricAngleElement : IElementImplementer
 
 //There are certian things that can be used in trigonometric functions that aren't scalars, and don't give out scalars
 //(mostly via taylor expansion, as it seems) - why a specific scalar output is needed
-
-
-//TODO: MODERNIZE THIS ELEMENT DEFINITION AND ADD EQUALITY OPERATORS (also be sure to check for multiples of pi in them!)
 public interface IConstrainedTrigonometricAngleElement<in InElement, out OutAngleElement, out OutScalarElement> : IUnconstrainedTrigonometricAngleElement where InElement : IUnconstrainedTrigonometricAngleElement where OutAngleElement : IUnconstrainedTrigonometricAngleElement where OutScalarElement : IUnconstrainedTrigonometricScalarElement
 {
 	//Angle needs to be able to add to and multiply with a different trigscalar node
@@ -73,7 +70,7 @@ public interface ITrigonometricAngleImplementer<TSelf> : IConstrainedTrigonometr
 }
 
 // Node for the input to trigonometric functions - can be, but not 
-public class TrigAngle : TreeNode, ITrigonometricAngleImplementer<TrigAngle>
+public partial class TrigAngle : TreeNode, ITrigonometricAngleImplementer<TrigAngle>
 {
 	private double angle = float.NaN;
 	public double Angle {get
