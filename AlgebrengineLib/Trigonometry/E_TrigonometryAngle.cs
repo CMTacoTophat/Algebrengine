@@ -35,6 +35,8 @@ public interface IUnconstrainedTrigonometricAngleElement : IElementImplementer
 //There are certian things that can be used in trigonometric functions that aren't scalars, and don't give out scalars
 //(mostly via taylor expansion, as it seems) - why a specific scalar output is needed
 
+
+//TODO: MODERNIZE THIS ELEMENT DEFINITION AND ADD EQUALITY OPERATORS (also be sure to check for multiples of pi in them!)
 public interface IConstrainedTrigonometricAngleElement<in InElement, out OutAngleElement, out OutScalarElement> : IUnconstrainedTrigonometricAngleElement where InElement : IUnconstrainedTrigonometricAngleElement where OutAngleElement : IUnconstrainedTrigonometricAngleElement where OutScalarElement : IUnconstrainedTrigonometricScalarElement
 {
 	//Angle needs to be able to add to and multiply with a different trigscalar node
@@ -55,12 +57,44 @@ public interface IConstrainedTrigonometricAngleElement<in InElement, out OutAngl
 	public OutScalarElement Tanh();
 }
 
-// Node for the input to trigonometric functions - can be, but not 
-public class TrigAngle : TreeNode, IConstrainedTrigonometricAngleElement<TrigAngle, TrigAngle, TrigScalar>
+public interface ITrigonometricAngleElementOperators<TSelf>
+    : IUnconstrainedTrigonometricAngleElement
+    where TSelf : ITrigonometricAngleElementOperators<TSelf>
 {
-	public double Angle {get; private set;} = float.NaN;
+    static abstract bool operator ==(TSelf left, TSelf right);
+    static abstract bool operator !=(TSelf left, TSelf right);
+    static abstract bool operator ==(TSelf left, TrigAngle right);
+    static abstract bool operator !=(TSelf left, TrigAngle right);
+}
+
+public interface ITrigonometricAngleImplementer<TSelf> : IConstrainedTrigonometricAngleElement<TSelf, TSelf, TrigScalar>, ITrigonometricAngleElementOperators<TSelf> where TSelf : ITrigonometricAngleImplementer<TSelf>
+{
+	
+}
+
+// Node for the input to trigonometric functions - can be, but not 
+public class TrigAngle : TreeNode, ITrigonometricAngleImplementer<TrigAngle>
+{
+	private double angle = float.NaN;
+	public double Angle {get
+		{
+			return isPiMultiple ? piMultiple * MathF.PI : angle;
+		} private set
+		{
+			angle = value;
+		}
+	}
+	public bool isPiMultiple = false;
+	public double piMultiple {get; private set;} = 0;
 	public TrigAngle(double val) : base(val) {
 		Angle = val;
+	}
+	public TrigAngle(bool iPM, double mult)
+	{
+		// iPM should always be positive, just used to differentiate the constructors 
+		// (although this should probably be done better at some point)
+		isPiMultiple = iPM;
+		piMultiple = mult;
 	}
 	
 	public TrigAngle(IConstrainedOutputOperator<TrigAngle> O) : base(O, false) {}
@@ -73,10 +107,15 @@ public class TrigAngle : TreeNode, IConstrainedTrigonometricAngleElement<TrigAng
 	}
 	public TrigAngle Add(TrigAngle otherNode)
 	{
+		if (this.isPiMultiple && otherNode.isPiMultiple)
+		{
+			return new(true, this.piMultiple + otherNode.piMultiple);
+		}
 		return new(this.Angle + otherNode.Angle);
 	}
 	public TrigAngle Multiply(TrigAngle otherNode)
 	{
+		//Don't check for pi multiple. It would be pi^2, which basically never shows up
 		return new(this.Angle * otherNode.Angle);
 	}
 
@@ -91,7 +130,13 @@ public class TrigAngle : TreeNode, IConstrainedTrigonometricAngleElement<TrigAng
     }
 	public void Negate()
 	{
-		this.Angle *= -1;
+		if (isPiMultiple)
+		{
+			this.piMultiple *= -1;
+		} else
+		{
+			this.Angle *= -1;
+		}
 	}
 
 	public TrigScalar Sin()
@@ -117,5 +162,47 @@ public class TrigAngle : TreeNode, IConstrainedTrigonometricAngleElement<TrigAng
 	public TrigScalar Tanh()
 	{
 		return new(Math.Tanh(Angle));
+	}
+
+	public static bool operator ==(TrigAngle left, TrigAngle right)
+	{
+		if (ReferenceEquals(left, right))
+		{
+			return true;
+		}
+		if (left is null || right is null)
+		{
+			return false;
+		}
+		if (left.isPiMultiple && right.isPiMultiple)
+		{
+			return	left.piMultiple == right.piMultiple;
+		}
+		if (!left.isPiMultiple && !right.isPiMultiple)
+		{
+			return left.angle == right.angle;
+		}
+		return false;
+	}
+	public static bool operator !=(TrigAngle left, TrigAngle right)
+	{
+		return !(left == right);
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj switch
+		{
+			TrigAngle tAngle => this == tAngle,
+			_ => false,
+		};
+	}
+	public override int GetHashCode()
+	{
+		if (isPiMultiple)
+		{
+			return HashCode.Combine(piMultiple);
+		}
+		return Angle.GetHashCode();
 	}
 }

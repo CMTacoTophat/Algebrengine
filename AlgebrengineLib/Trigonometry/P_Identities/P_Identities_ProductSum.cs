@@ -46,7 +46,7 @@ public class P_ProdSum_CC : PropertyBase<AlgebraElementNode>
 
             AlgebraElementNode CosSum = new(new O_Addition(CosFunc1, CosFunc2));
 
-            Number Halver = new(1/2);
+            AlgebraElementNode Halver = Number.Rational(1, 2);
             AlgebraElementNode Prod = new(new O_Multiplication(Halver, CosSum));
 
             return Prod;
@@ -89,7 +89,7 @@ public class P_ProdSum_SC : PropertyBase<AlgebraElementNode>
 
             AlgebraElementNode SinSum = new(new O_Addition(SinFunc1, SinFunc2));
 
-            Number Halver = new(1/2);
+            AlgebraElementNode Halver = Number.Rational(1, 2);
             AlgebraElementNode Prod = new(new O_Multiplication(Halver, SinSum));
 
             return Prod;
@@ -136,7 +136,7 @@ public class P_ProdSum_SS : PropertyBase<AlgebraElementNode>
 
             AlgebraElementNode CosDiff = new(new O_Subtraction(CosFunc1, CosFunc2));
 
-            Number Halver = new(1/2);
+            AlgebraElementNode Halver = Number.Rational(1, 2);
             AlgebraElementNode Prod = new(new O_Multiplication(Halver, CosDiff));
 
             return Prod;
@@ -179,7 +179,7 @@ public class P_ProdSum_CS : PropertyBase<AlgebraElementNode>
 
             AlgebraElementNode SinDiff = new(new O_Subtraction(SinFunc1, SinFunc2));
 
-            Number Halver = new(1/2);
+            AlgebraElementNode Halver = Number.Rational(1, 2);
             AlgebraElementNode Prod = new(new O_Multiplication(Halver, SinDiff));
 
             return Prod;

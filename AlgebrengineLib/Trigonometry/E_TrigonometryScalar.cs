@@ -53,7 +53,7 @@ public interface ITrigonometricScalarImplementer<TSelf> : IConstrainedTrigonomet
 }
 
 // Node for the input to trigonometric functions - can be, but not 
-public class TrigScalar : TreeNode, IConstrainedTrigonometricScalarElement<TrigScalar, TrigScalar>
+public class TrigScalar : TreeNode, ITrigonometricScalarImplementer<TrigScalar>
 {
 	public double ScalarVal {get; private set;} = float.NaN;
 	public TrigScalar(double val) : base(val) {

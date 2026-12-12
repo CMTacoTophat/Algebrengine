@@ -62,11 +62,55 @@ public interface IAlgebraImplementer<TSelf> : IConstrainedAlgebraElement<TSelf, 
 	
 }
 
-public class Number : TreeNode, IConstrainedAlgebraElement<Number, Number>
+public class Number : TreeNode, IAlgebraImplementer<Number>
 {
-	public double NumberVal {get; private set;} = float.NaN;
+	private double numberVal = float.NaN;
+	public double NumberVal
+	{
+		get {
+			if (specialValue == SpecialValue.None) {
+				return numberVal;
+			} else
+			{ //In this case, just return a numerical value for literal computation
+				return GetNumericalSpecialValue(specialValue);
+			}
+			
+		}
+		private set {numberVal = value;}
+	}
+	public enum SpecialValue
+	{
+		None, //if it doesn't have a special value (i. e., use the number val)
+		Pi,
+		E,
+		GoldenRatio, 
+		Gamma, //Euler's (other) constant
+
+	}
+
+	public static double GetNumericalSpecialValue(SpecialValue s)
+	{
+        return s switch
+        {
+            SpecialValue.Pi => MathF.PI,
+            SpecialValue.E => MathF.E,
+            SpecialValue.GoldenRatio => (double)((1 + MathF.Sqrt(5)) / 2),
+            SpecialValue.Gamma => 0.57721566490153286,//possible to-do: find some library for this
+            _ => 0,
+        };
+    }
+
+	public SpecialValue specialValue {get; private set;} = SpecialValue.None;
+	public bool hasSpecialValue {get {return specialValue != SpecialValue.None;}}
+	public bool specialNegated = false;
+	public bool specialInverted = false;
+
 	public Number(double val) : base(val) {
 		NumberVal = val;
+	}
+	public Number(SpecialValue sv) : base()
+	{
+		specialValue = sv;
 	}
 	
 	public Number(IConstrainedOutputOperator<Number> O) : base(O, false) {}
@@ -77,6 +121,15 @@ public class Number : TreeNode, IConstrainedAlgebraElement<Number, Number>
 	{
 		NumberVal = 0;
 	}
+
+	public static AlgebraElementNode Rational(double num, double den)
+	{
+		Number Numerator = new(num);
+		Number Denominator = new(den);
+		AlgebraElementNode Quot = new(new O_Division(Numerator, Denominator));
+		return Quot;
+	}
+
 	public Number Add(Number otherNode)
 	{
 		return new(this.NumberVal + otherNode.NumberVal);
@@ -92,11 +145,24 @@ public class Number : TreeNode, IConstrainedAlgebraElement<Number, Number>
 
 	public void Negate()
 	{
-		this.NumberVal *= -1;
+		if (hasSpecialValue)
+		{
+			this.specialNegated = !this.specialNegated;
+		} else
+		{
+			this.NumberVal *= -1;
+		}
+		
 	}
 	public void Invert()
 	{
-		this.NumberVal = 1/this.NumberVal;
+		if (hasSpecialValue)
+		{
+			this.specialInverted = !this.specialInverted;
+		} else
+		{
+			this.NumberVal = 1/this.NumberVal;
+		}
 	}
 	public double GetNumericValue()
 	{
@@ -104,22 +170,47 @@ public class Number : TreeNode, IConstrainedAlgebraElement<Number, Number>
 	}
 
 
-	public static bool operator ==(Number n1, Number n2)
+	public static bool operator ==(Number left, Number right)
 	{
-		return n1.NumberVal == n2.NumberVal;
+		if (ReferenceEquals(left, right))
+		{
+			return true;
+		}
+		if (left is null || right is null)
+		{
+			return false;
+		}
+		if (left.hasSpecialValue && right.hasSpecialValue)
+		{
+			return	left.specialValue == right.specialValue &&
+					left.specialNegated == right.specialNegated &&
+					left.specialInverted == right.specialInverted;
+		}
+		if (!left.hasSpecialValue && !right.hasSpecialValue)
+		{
+			return left.NumberVal == right.NumberVal;
+		}
+		return false;
+	}
+	public static bool operator !=(Number left, Number right)
+	{
+		return !(left == right);
 	}
 
-	public static bool operator !=(Number n1, Number n2)
+	public override bool Equals(object? obj)
 	{
-		return n1.NumberVal != n2.NumberVal;
+		return obj switch
+		{
+			Number number => this == number,
+			_ => false,
+		};
 	}
-
-    public override bool Equals(object? obj)
-    {
-        return base.Equals(obj);
-    }
-    public override int GetHashCode()
-    {
-        return base.GetHashCode();
-    }
+	public override int GetHashCode()
+	{
+		if (hasSpecialValue)
+		{
+			return HashCode.Combine(specialValue, specialNegated, specialInverted);
+		}
+		return NumberVal.GetHashCode();
+	}
 }

@@ -56,9 +56,32 @@ public interface IComplexImplementer<TSelf> : IConstrainedComplexElement<TSelf, 
 
 public class Real : TreeNode, IComplexImplementer<Real>
 {
-	public double RealVal {get; private set;} = float.NaN;
+	private double realVal = double.NaN;
+	public double RealVal
+	{
+		get
+		{
+			if (specialValue == Number.SpecialValue.None)
+			{
+				return realVal;
+			}
+			return Number.GetNumericalSpecialValue(specialValue);
+		}
+		private set { realVal = value; }
+	}
+
+	public Number.SpecialValue specialValue {get; private set;} = Number.SpecialValue.None;
+	public bool hasSpecialValue {get {return specialValue != Number.SpecialValue.None;}}
+	public bool specialNegated = false;
+	public bool specialInverted = false;
+
 	public Real(double val) : base(val) {
 		RealVal = val;
+	}
+
+	public Real(Number.SpecialValue sv) : base()
+	{
+		specialValue = sv;
 	}
 	
 	public Real(IConstrainedOutputOperator<Real> O) : base(O, false) {}
@@ -98,41 +121,95 @@ public class Real : TreeNode, IComplexImplementer<Real>
 
 	public void Negate()
 	{
-		this.RealVal *= -1;
+		if (hasSpecialValue)
+		{
+			this.specialNegated = !this.specialNegated;
+		}
+		else
+		{
+			this.RealVal *= -1;
+		}
 	}
 	public void Invert()
 	{
-		this.RealVal = 1/this.RealVal;
+		if (hasSpecialValue)
+		{
+			this.specialInverted = !this.specialInverted;
+		}
+		else
+		{
+			this.RealVal = 1/this.RealVal;
+		}
 	}
 	public double GetNumericValue()
 	{
 		return this.RealVal;
 	}
 
-	
 	public static bool operator ==(Real left, Real right)
 	{
-		return left.RealVal == right.RealVal;
+		if (ReferenceEquals(left, right))
+		{
+			return true;
+		}
+		if (left is null || right is null)
+		{
+			return false;
+		}
+		if (left.hasSpecialValue && right.hasSpecialValue)
+		{
+			return	left.specialValue == right.specialValue &&
+					left.specialNegated == right.specialNegated &&
+					left.specialInverted == right.specialInverted;
+		}
+		if (!left.hasSpecialValue && !right.hasSpecialValue)
+		{
+			return left.RealVal == right.RealVal;
+		}
+		return false;
 	}
 	public static bool operator ==(Real left, Number right)
 	{
-		return left.RealVal == right.NumberVal;
+		if (left is null || right is null)
+		{
+			return false;
+		}
+		if (left.hasSpecialValue && right.hasSpecialValue)
+		{
+			return	left.specialValue == right.specialValue &&
+					left.specialNegated == right.specialNegated &&
+					left.specialInverted == right.specialInverted;
+		}
+		if (!left.hasSpecialValue && !right.hasSpecialValue)
+		{
+			return left.RealVal == right.NumberVal;
+		}
+		return false;
 	}
 	public static bool operator !=(Real left, Real right)
 	{
-		return left.RealVal != right.RealVal;
+		return !(left == right);
 	}
 	public static bool operator !=(Real left, Number right)
 	{
-		return left.RealVal != right.NumberVal;
+		return !(left == right);
 	}
 
 	public override bool Equals(object? obj)
-    {
-        return base.Equals(obj);
-    }
-    public override int GetHashCode()
-    {
-        return base.GetHashCode();
-    }
+	{
+		return obj switch
+		{
+			Real real => this == real,
+			Number number => this == number,
+			_ => false,
+		};
+	}
+	public override int GetHashCode()
+	{
+		if (hasSpecialValue)
+		{
+			return HashCode.Combine(specialValue, specialNegated, specialInverted);
+		}
+		return RealVal.GetHashCode();
+	}
 }

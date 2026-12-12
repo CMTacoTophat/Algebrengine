@@ -38,8 +38,8 @@ public class P_SumProduct_SinSum : PropertyBase<AlgebraElementNode>
             TrigonometricAngleElementNode TSum = new(new O_AngleAddition(T1, T2));
             TrigonometricAngleElementNode TDiff = new(new O_AngleSubtraction(T1, T2));
 
-            TrigonometricAngleElementNode Half1 = new(new TrigAngle(1/2));
-            TrigonometricAngleElementNode Half2 = new(new TrigAngle(1/2));
+            TrigonometricAngleElementNode Half1 = new(new TrigAngle(1.0/2));
+            TrigonometricAngleElementNode Half2 = new(new TrigAngle(1.0/2));
 
             TrigonometricAngleElementNode SinArg = new(new O_AngleMultiplication(Half1, TSum));
             TrigonometricAngleElementNode CosArg = new(new O_AngleMultiplication(Half2, TDiff));
@@ -86,8 +86,8 @@ public class P_SumProduct_SumDif : PropertyBase<AlgebraElementNode>
             TrigonometricAngleElementNode TSum = new(new O_AngleAddition(T1, T2));
             TrigonometricAngleElementNode TDiff = new(new O_AngleSubtraction(T1, T2));
 
-            TrigonometricAngleElementNode Half1 = new(new TrigAngle(1/2));
-            TrigonometricAngleElementNode Half2 = new(new TrigAngle(1/2));
+            TrigonometricAngleElementNode Half1 = new(new TrigAngle(1.0/2));
+            TrigonometricAngleElementNode Half2 = new(new TrigAngle(1.0/2));
 
             TrigonometricAngleElementNode SinArg = new(new O_AngleMultiplication(Half1, TDiff));
             TrigonometricAngleElementNode CosArg = new(new O_AngleMultiplication(Half2, TSum));
@@ -137,8 +137,8 @@ public class P_SumProduct_CosSum : PropertyBase<AlgebraElementNode>
             TrigonometricAngleElementNode TSum = new(new O_AngleAddition(T1, T2));
             TrigonometricAngleElementNode TDiff = new(new O_AngleSubtraction(T1, T2));
 
-            TrigonometricAngleElementNode Half1 = new(new TrigAngle(1/2));
-            TrigonometricAngleElementNode Half2 = new(new TrigAngle(1/2));
+            TrigonometricAngleElementNode Half1 = new(new TrigAngle(1.0/2));
+            TrigonometricAngleElementNode Half2 = new(new TrigAngle(1.0/2));
 
             TrigonometricAngleElementNode CosArg1 = new(new O_AngleMultiplication(Half1, TSum));
             TrigonometricAngleElementNode CosArg2 = new(new O_AngleMultiplication(Half2, TDiff));
@@ -185,8 +185,8 @@ public class P_SumProduct_CosDif : PropertyBase<AlgebraElementNode>
             TrigonometricAngleElementNode TSum = new(new O_AngleAddition(T1, T2));
             TrigonometricAngleElementNode TDiff = new(new O_AngleSubtraction(T1, T2));
 
-            TrigonometricAngleElementNode Half1 = new(new TrigAngle(1/2));
-            TrigonometricAngleElementNode Half2 = new(new TrigAngle(1/2));
+            TrigonometricAngleElementNode Half1 = new(new TrigAngle(1.0/2));
+            TrigonometricAngleElementNode Half2 = new(new TrigAngle(1.0/2));
 
             TrigonometricAngleElementNode SinArg = new(new O_AngleMultiplication(Half1, TSum));
             TrigonometricAngleElementNode CosArg = new(new O_AngleMultiplication(Half2, TDiff));

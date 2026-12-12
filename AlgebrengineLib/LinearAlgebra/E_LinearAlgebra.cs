@@ -80,9 +80,41 @@ public interface ILinearAlgebraImplementer<TSelf> : IConstrainedLinearAlgebraEle
 
 public class Scalar : TreeNode, ILinearAlgebraImplementer<Scalar>
 {
-	public double ScalarVal {get; private set;} = double.NaN;
+	private double scalarVal = double.NaN;
+	public double ScalarVal
+	{
+		get
+		{
+			if (specialValue == Number.SpecialValue.None)
+			{
+				return scalarVal;
+			}
+			return Number.GetNumericalSpecialValue(specialValue);
+		}
+		private set { scalarVal = value; }
+	}
+
+	public enum SpecialValue
+	{
+		None,
+		Pi,
+		E,
+		GoldenRatio,
+		Gamma,
+	}
+
+	public Number.SpecialValue specialValue {get; private set;} = Number.SpecialValue.None;
+	public bool hasSpecialValue {get {return specialValue != Number.SpecialValue.None;}}
+	public bool specialNegated = false;
+	public bool specialInverted = false;
+
 	public Scalar(double val) : base(val) {
 		ScalarVal = val;
+	}
+
+	public Scalar(Number.SpecialValue sv) : base()
+	{
+		specialValue = sv;
 	}
 	
 	public Scalar(IConstrainedOutputOperator<LinearAlgebraElementNode> O) : base(O, false) {}
@@ -122,11 +154,25 @@ public class Scalar : TreeNode, ILinearAlgebraImplementer<Scalar>
 
 	public void Negate()
 	{
-		this.ScalarVal *= -1;
+		if (hasSpecialValue)
+		{
+			this.specialNegated = !this.specialNegated;
+		}
+		else
+		{
+			this.ScalarVal *= -1;
+		}
 	}
 	public void Invert()
 	{
-		this.ScalarVal = 1/this.ScalarVal;
+		if (hasSpecialValue)
+		{
+			this.specialInverted = !this.specialNegated;
+		}
+		else
+		{
+			this.ScalarVal = 1/this.ScalarVal;
+		}
 	}
 	public double GetNumericValue()
 	{
@@ -135,27 +181,68 @@ public class Scalar : TreeNode, ILinearAlgebraImplementer<Scalar>
 
 	public static bool operator ==(Scalar left, Scalar right)
 	{
-		return left.ScalarVal == right.ScalarVal;
+		if (ReferenceEquals(left, right))
+		{
+			return true;
+		}
+		if (left is null || right is null)
+		{
+			return false;
+		}
+		if (left.hasSpecialValue && right.hasSpecialValue)
+		{
+			return	left.specialValue == right.specialValue &&
+					left.specialNegated == right.specialNegated &&
+					left.specialInverted == right.specialInverted;
+		}
+		if (!left.hasSpecialValue && !right.hasSpecialValue)
+		{
+			return left.ScalarVal == right.ScalarVal;
+		}
+		return false;
 	}
 	public static bool operator ==(Scalar left, Number right)
 	{
-		return left.ScalarVal == right.NumberVal;
+		if (left is null || right is null)
+		{
+			return false;
+		}
+		if (left.hasSpecialValue && right.hasSpecialValue)
+		{
+			return	left.specialValue == right.specialValue &&
+					left.specialNegated == right.specialNegated &&
+					left.specialInverted == right.specialInverted;
+		}
+		if (!left.hasSpecialValue && !right.hasSpecialValue)
+		{
+			return left.ScalarVal == right.NumberVal;
+		}
+		return false;
 	}
 	public static bool operator !=(Scalar left, Scalar right)
 	{
-		return left.ScalarVal != right.ScalarVal;
+		return !(left == right);
 	}
 	public static bool operator !=(Scalar left, Number right)
 	{
-		return left.ScalarVal != right.NumberVal;
+		return !(left == right);
 	}
 
 	public override bool Equals(object? obj)
-    {
-        return base.Equals(obj);
-    }
-    public override int GetHashCode()
-    {
-        return base.GetHashCode();
-    }
+	{
+		return obj switch
+		{
+			Scalar scalar => this == scalar,
+			Number number => this == number,
+			_ => false,
+		};
+	}
+	public override int GetHashCode()
+	{
+		if (hasSpecialValue)
+		{
+			return HashCode.Combine(specialValue, specialNegated, specialInverted);
+		}
+		return ScalarVal.GetHashCode();
+	}
 }
